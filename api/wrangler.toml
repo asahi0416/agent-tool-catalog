@@ -5,4 +5,4 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "agent-tool-catalog"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "4fe26585-f803-40c4-ac85-bdbfce368f6d"

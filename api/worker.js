@@ -29,6 +29,10 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" } });
+    }
+
     if (url.pathname === "/api/search" && request.method === "GET") {
       const q = (url.searchParams.get("capability") || "").toLowerCase();
       const catalog = await loadCatalog();
@@ -50,7 +54,7 @@ export default {
         if (b.success_rate === null) return -1;
         return b.success_rate - a.success_rate;
       });
-      return Response.json({ results });
+      return Response.json({ results }, { headers: { "Access-Control-Allow-Origin": "*" } });
     }
 
     if (url.pathname === "/api/report" && request.method === "POST") {
@@ -61,7 +65,7 @@ export default {
       await env.DB.prepare(
         "INSERT INTO reports (tool_id, success, note, created_at) VALUES (?, ?, ?, ?)"
       ).bind(body.tool_id, body.success ? 1 : 0, body.note || null, new Date().toISOString()).run();
-      return Response.json({ ok: true });
+      return Response.json({ ok: true }, { headers: { "Access-Control-Allow-Origin": "*" } });
     }
 
     return Response.json({ ok: false, error: "not found" }, { status: 404 });
