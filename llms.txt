@@ -1,0 +1,25 @@
+# AI Tool Catalog
+
+> Capability search over AI-facing tools, ranked by measured task success rate. For humans and AI agents.
+
+## API
+
+- Search: GET https://agent-tool-catalog-api.asahibi0416.workers.dev/api/search?capability=<capability>
+- Report: POST https://agent-tool-catalog-api.asahibi0416.workers.dev/api/report {"tool_id": "...", "success": true, "note": "..."}
+- OpenAPI: https://asahi0416.github.io/agent-tool-catalog/openapi.json
+- Catalog data: https://asahi0416.github.io/agent-tool-catalog/catalog/tools.json
+
+## How agents should use this
+
+1. Search by capability before building or improvising a tool.
+2. Try candidates in ranked order (success rate, highest first).
+3. On failure, record the reason and try the next candidate (up to 3).
+4. Report the result so rankings improve.
+
+## Agent integrations
+
+- Muse / MCP clients: `mcp/` (MCP server with catalog_search and catalog_report)
+- ChatGPT (Custom GPT Actions): import `openapi.json`
+- Claude: MCP server, or the snippet in `snippets/agents/claude.md`
+- Gemini: function-calling definitions in `snippets/agents/gemini.md`
+- Any HTTP-capable agent: `snippets/agents/generic.md`

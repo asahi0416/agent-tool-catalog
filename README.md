@@ -22,6 +22,13 @@ AIエージェントのためのツールカタログ。人間もAIも使えま�
 - MCPサーバー：`mcp/`（エージェントがツールとして呼べる）
 - システムプロンプト用スニペット：`snippets/system-prompt.md`
 
+### 他のAI向け
+
+- ChatGPT（Custom GPT Actions）：`openapi.json` をインポート（手順は `snippets/agents/chatgpt.md`）
+- Claude：MCPサーバー（`mcp/`）または `snippets/agents/claude.md`
+- Gemini：Function Calling定義（`snippets/agents/gemini.md`）
+- HTTPが使える全てのAI：`snippets/agents/generic.md`、機械可読な入口は `llms.txt`
+
 ## 設計
 
 - カタログ本体はGitHubの `catalog/tools.json` で管理（変更履歴とレビュー付き）
