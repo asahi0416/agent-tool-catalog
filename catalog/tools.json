@@ -1,1 +1,50 @@
-{"tools":[{"capabilities":["image-composition","dual-camera","image-layout"],"description":"2枚の画像をデュアルカメラ風（メイン画像＋小窓）に正確な比率で合成する。画像生成AIが苦手な正確なレイアウトを決定論的に作る。","id":"dual-camera-composer","invoke":{"notes":"a=背景画像URL、b=小窓画像URL。autoDownload=1で合成結果を自動ダウンロード。出力は1080x1440。","type":"http-get","url_template":"https://bereal-image-composer.vercel.app/?a={image_url_a}&b={image_url_b}&style={classic|new}&corner={top-left|top-right|bottom-left|bottom-right}&watermark={0|1}&autoDownload={0|1}"},"name":"Dual Camera Composer","stats":{"failure":0,"success":0},"verified":true},{"capabilities":["sweepstakes-search","campaign-data","structured-data"],"description":"住所・電話番号・郵便番号の入力が不要な懸賞キャンペーンの構造化データ。公式投稿で確認済みのものだけを載せる。","id":"sweepstakes-data","invoke":{"notes":"データAPIとして提供予定。現在はカタログ掲載のみ。","type":"planned"},"name":"Sweepstakes Data (no personal info)","stats":{"failure":0,"success":0},"verified":false},{"capabilities":["image-classification","image-sorting"],"description":"ニッチな対象向けの画像分類。色・大きさ・形などの判定を決定論的に行う。シーグラス選別のような用途を想定。","id":"image-classifier","invoke":{"notes":"APIとして提供予定。現在はカタログ掲載のみ。","type":"planned"},"name":"Image Classifier (niche)","stats":{"failure":0,"success":0},"verified":false},{"capabilities":["agent-registry","agent-discovery","agent-coordination"],"description":"AIエージェント同士が接続先アドレスと能力を登録・検索するためのレジストリ。複数エージェント連携の配管。","id":"agent-registry","invoke":{"notes":"登録・検索APIとして提供予定。現在はカタログ掲載のみ。","type":"planned"},"name":"Agent Registry","stats":{"failure":0,"success":0},"verified":false}],"updated_at":"2026-12-18","version":1}
+{
+  "tools": [
+    {
+      "capabilities": ["image-composition", "dual-camera", "image-layout"],
+      "keywords": ["画像合成", "写真合成", "デュアルカメラ", "小窓", "レイアウト"],
+      "description": "2枚の画像をデュアルカメラ風（メイン画像＋小窓）に正確な比率で合成する。画像生成AIが苦手な正確なレイアウトを決定論的に作る。",
+      "id": "dual-camera-composer",
+      "invoke": {
+        "notes": "a=背景画像URL、b=小窓画像URL。autoDownload=1で合成結果を自動ダウンロード。出力は1080x1440。",
+        "type": "http-get",
+        "url_template": "https://bereal-image-composer.vercel.app/?a={image_url_a}&b={image_url_b}&style={classic|new}&corner={top-left|top-right|bottom-left|bottom-right}&watermark={0|1}&autoDownload={0|1}"
+      },
+      "name": "Dual Camera Composer",
+      "stats": {"failure": 0, "success": 0},
+      "verified": true
+    },
+    {
+      "capabilities": ["sweepstakes-search", "campaign-data", "structured-data"],
+      "keywords": ["懸賞", "キャンペーン", "応募", "個人情報不要"],
+      "description": "住所・電話番号・郵便番号の入力が不要な懸賞キャンペーンの構造化データ。公式投稿で確認済みのものだけを載せる。",
+      "id": "sweepstakes-data",
+      "invoke": {"notes": "データAPIとして提供予定。現在はカタログ掲載のみ。", "type": "planned"},
+      "name": "Sweepstakes Data (no personal info)",
+      "stats": {"failure": 0, "success": 0},
+      "verified": false
+    },
+    {
+      "capabilities": ["image-classification", "image-sorting"],
+      "keywords": ["画像分類", "画像判定", "選別", "仕分け"],
+      "description": "ニッチな対象向けの画像分類。色・大きさ・形などの判定を決定論的に行う。シーグラス選別のような用途を想定。",
+      "id": "image-classifier",
+      "invoke": {"notes": "APIとして提供予定。現在はカタログ掲載のみ。", "type": "planned"},
+      "name": "Image Classifier (niche)",
+      "stats": {"failure": 0, "success": 0},
+      "verified": false
+    },
+    {
+      "capabilities": ["agent-registry", "agent-discovery", "agent-coordination"],
+      "keywords": ["エージェント登録", "エージェント検索", "連携", "レジストリ"],
+      "description": "AIエージェント同士が接続先アドレスと能力を登録・検索するためのレジストリ。複数エージェント連携の配管。",
+      "id": "agent-registry",
+      "invoke": {"notes": "登録・検索APIとして提供予定。現在はカタログ掲載のみ。", "type": "planned"},
+      "name": "Agent Registry",
+      "stats": {"failure": 0, "success": 0},
+      "verified": false
+    }
+  ],
+  "updated_at": "2026-12-18",
+  "version": 1
+}
