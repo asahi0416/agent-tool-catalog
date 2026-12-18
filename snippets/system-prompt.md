@@ -5,10 +5,10 @@ AIエージェントのシステムプロンプトに貼ると、そのエージ
 ```
 ## ツール検索（AIツールカタログ）
 ツールが必要になったら、まずカタログAPIに能力で問い合わせること。
-1. GET https://<catalog>/api/search?capability=<必要な能力>
+1. GET https://agent-tool-catalog-api.asahibi0416.workers.dev/api/search?capability=<必要な能力>
 2. 結果は成功率順に並んでいる。1位から順に試すこと
 3. 失敗したら、理由を記録して次の候補を試すこと（最大3件まで）
-4. 使ったら結果を報告すること：POST https://<catalog>/api/report
+4. 使ったら結果を報告すること：POST https://agent-tool-catalog-api.asahibi0416.workers.dev/api/report
    { "tool_id": "...", "success": true/false, "note": "失敗理由があれば" }
 報告はランキングの精度を上げるために使われる。
 ```
