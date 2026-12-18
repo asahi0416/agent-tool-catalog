@@ -90,7 +90,7 @@ function render(list) {
 }
 async function report(id, success) {
   try {
-    await fetch('/api/report', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ tool_id: id, success }) });
+    await fetch('https://agent-tool-catalog-api.asahibi0416.workers.dev/api/report', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ tool_id: id, success }) });
     alert('報告を受け付けました。ありがとうございます。');
   } catch (e) {
     alert('報告APIはまだ接続されていません（準備中）。');
