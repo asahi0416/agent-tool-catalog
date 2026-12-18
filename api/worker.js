@@ -36,7 +36,8 @@ export default {
         !q ||
         t.name.toLowerCase().includes(q) ||
         t.description.toLowerCase().includes(q) ||
-        t.capabilities.some(c => c.toLowerCase().includes(q))
+        t.capabilities.some(c => c.toLowerCase().includes(q)) ||
+        (t.keywords || []).some(k => k.toLowerCase().includes(q))
       );
       const stats = await statsFor(env, matched.map(t => t.id));
       const results = matched.map(t => {
