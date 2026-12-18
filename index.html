@@ -56,7 +56,8 @@ function search(q) {
   return tools.filter(t =>
     t.name.toLowerCase().includes(q) ||
     t.description.toLowerCase().includes(q) ||
-    t.capabilities.some(c => c.toLowerCase().includes(q))
+    t.capabilities.some(c => c.toLowerCase().includes(q)) ||
+    (t.keywords || []).some(k => k.toLowerCase().includes(q))
   );
 }
 function render(list) {
