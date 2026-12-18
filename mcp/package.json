@@ -1,0 +1,1 @@
+{"bin":{"agent-tool-catalog-mcp":"server.js"},"description":"MCP server for the AI Tool Catalog: capability search ranked by measured task success rate, with result reporting.","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"agent-tool-catalog-mcp","type":"module","version":"1.0.0"}
