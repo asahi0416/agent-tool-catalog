@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tool Catalog</title>
+<style>
+  body { font-family: sans-serif; margin: 0; color: #202124; }
+  .home { text-align: center; margin-top: 18vh; }
+  .logo { font-size: 48px; font-weight: bold; letter-spacing: -1px; }
+  .logo span { color: #4285f4; }
+  .searchbox { margin: 24px auto; max-width: 560px; display: flex; border: 1px solid #dfe1e5; border-radius: 24px; padding: 10px 18px; }
+  .searchbox input { flex: 1; border: none; outline: none; font-size: 16px; }
+  .hint { color: #70757a; font-size: 13px; }
+  .results { max-width: 640px; margin: 24px auto; padding: 0 16px; }
+  .result { margin-bottom: 28px; }
+  .result .url { color: #006621; font-size: 13px; }
+  .result .name { font-size: 20px; color: #1a0dab; margin: 2px 0; }
+  .result .desc { font-size: 14px; color: #4d5156; }
+  .result .meta { font-size: 12px; color: #70757a; margin-top: 4px; }
+  .tag { display: inline-block; background: #e8f0fe; color: #1967d2; border-radius: 10px; padding: 1px 8px; margin-right: 4px; font-size: 11px; }
+  .badge { display: inline-block; background: #e6f4ea; color: #137333; border-radius: 10px; padding: 1px 8px; font-size: 11px; }
+  .planned { background: #fef7e0; color: #b06000; }
+  button { border: 1px solid #dfe1e5; background: #f8f9fa; border-radius: 14px; padding: 4px 12px; font-size: 12px; cursor: pointer; margin-right: 6px; }
+  button:hover { background: #eef1f3; }
+  .topbar { display: none; padding: 14px 20px; border-bottom: 1px solid #ebebeb; align-items: center; gap: 20px; }
+  .topbar .logo { font-size: 22px; }
+  .topbar .searchbox { margin: 0; flex: 1; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="home" id="home">
+  <div class="logo">AI Tool <span>Catalog</span></div>
+  <div class="searchbox"><input id="q-home" type="text" placeholder="必要な能力で検索（例：画像合成、データ取得）" autofocus></div>
+  <div class="hint">成功率順に並びます。1位が動かなかったら2位を試してください。</div>
+</div>
+<div class="topbar" id="topbar">
+  <div class="logo">AI Tool <span>Catalog</span></div>
+  <div class="searchbox"><input id="q-top" type="text"></div>
+</div>
+<div class="results" id="results"></div>
+<script>
+let tools = [];
+async function load() {
+  const res = await fetch('catalog/tools.json');
+  const data = await res.json();
+  tools = data.tools;
+}
+function rate(t) {
+  const total = t.stats.success + t.stats.failure;
+  return total === 0 ? null : t.stats.success / total;
+}
+function search(q) {
+  q = q.trim().toLowerCase();
+  if (!q) return tools.slice();
+  return tools.filter(t =>
+    t.name.toLowerCase().includes(q) ||
+    t.description.toLowerCase().includes(q) ||
+    t.capabilities.some(c => c.toLowerCase().includes(q))
+  );
+}
+function render(list) {
+  const sorted = list.slice().sort((a, b) => {
+    const ra = rate(a), rb = rate(b);
+    if (ra === null && rb === null) return 0;
+    if (ra === null) return 1;
+    if (rb === null) return -1;
+    return rb - ra;
+  });
+  document.getElementById('results').innerHTML = sorted.map(t => {
+    const r = rate(t);
+    const total = t.stats.success + t.stats.failure;
+    return `<div class="result">
+      <div class="url">${t.id}</div>
+      <div class="name">${t.name}</div>
+      <div class="desc">${t.description}</div>
+      <div class="meta">
+        ${t.capabilities.map(c => `<span class="tag">${c}</span>`).join('')}
+        ${t.verified ? '<span class="badge">検証済み</span>' : '<span class="badge planned">準備中</span>'}
+        <span>成功率: ${r === null ? 'データなし' : Math.round(r * 100) + '%'}（${total}件）</span>
+      </div>
+      <div class="meta">呼び出し方: ${t.invoke.type}${t.invoke.url_template ? ' — ' + t.invoke.url_template : ''}${t.invoke.notes ? '<br>' + t.invoke.notes : ''}</div>
+      <div class="meta">
+        <button onclick="report('${t.id}', true)">成功した</button>
+        <button onclick="report('${t.id}', false)">失敗した</button>
+      </div>
+    </div>`;
+  }).join('') || '<p>見つかりませんでした。</p>';
+}
+async function report(id, success) {
+  try {
+    await fetch('/api/report', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ tool_id: id, success }) });
+    alert('報告を受け付けました。ありがとうございます。');
+  } catch (e) {
+    alert('報告APIはまだ接続されていません（準備中）。');
+  }
+}
+function doSearch(q) {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('topbar').style.display = 'flex';
+  document.getElementById('q-top').value = q;
+  render(search(q));
+}
+document.getElementById('q-home').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(e.target.value); });
+document.getElementById('q-top').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(e.target.value); });
+load();
+</script>
+</body>
+</html>
