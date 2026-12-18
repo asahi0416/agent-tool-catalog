@@ -45,6 +45,19 @@ async function load() {
   const res = await fetch('catalog/tools.json');
   const data = await res.json();
   tools = data.tools;
+  // Merge live success rates from the API (falls back to static stats).
+  try {
+    const api = await fetch('https://agent-tool-catalog-api.asahibi0416.workers.dev/api/search?capability=');
+    const apiData = await api.json();
+    const byId = {};
+    for (const r of apiData.results) byId[r.id] = r;
+    for (const t of tools) {
+      const r = byId[t.id];
+      if (r && r.reports > 0) {
+        t.stats = { success: Math.round(r.success_rate * r.reports), failure: r.reports - Math.round(r.success_rate * r.reports) };
+      }
+    }
+  } catch (e) { /* static stats remain */ }
 }
 function rate(t) {
   const total = t.stats.success + t.stats.failure;
